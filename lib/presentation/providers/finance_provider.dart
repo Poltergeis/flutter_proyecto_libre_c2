@@ -51,12 +51,12 @@ class FinanceProvider extends ChangeNotifier {
         await _updateSpendingLimits(description, amount);
       }
     }
+    notifyListeners();
 
     await repository.updateBalance(_balance);
     await repository.addTransaction(transaction);
     _transactions.insert(0, transaction);
 
-    notifyListeners();
     return true;
   }
 
